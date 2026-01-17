@@ -1,0 +1,8 @@
+flask
+flask-session
+mysql-connector-python
+bcrypt
+opencv-python
+face_recognition
+numpy
+Pillow

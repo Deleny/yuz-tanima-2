@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Yoklama Geçmişi{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Yoklama Geçmişi</h1>
+
+<a href="{{ url_for('ogrenci_dashboard') }}" class="btn btn-secondary">Geri</a>
+
+{% if yoklamalar %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ders</th>
+            <th>Kod</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th>Durum</th>
+            <th>Katılım Zamanı</th>
+            <th>Yüz Doğrulama</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for y in yoklamalar %}
+        <tr>
+            <td>{{ y.ders_adi }}</td>
+            <td>{{ y.kod }}</td>
+            <td>{{ y.baslangic_tarihi }}</td>
+            <td>{{ y.bitis_tarihi or '-' }}</td>
+            <td>
+                {% if y.katildi %}
+                <span class="badge badge-success">Katıldı</span>
+                {% else %}
+                <span class="badge badge-danger">Katılmadı</span>
+                {% endif %}
+            </td>
+            <td>{{ y.katilim_tarihi or '-' }}</td>
+            <td>
+                {% if y.katildi %}
+                {% if y.yuz_dogrulandi %}
+                <span class="badge badge-success">Doğrulandı</span>
+                {% else %}
+                <span class="badge badge-warning">Doğrulanmadı</span>
+                {% endif %}
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="card">
+    <p class="text-center">Henüz yoklama geçmişiniz yok.</p>
+</div>
+{% endif %}
+{% endblock %}

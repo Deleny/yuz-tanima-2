@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Ders Yönetimi{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Ders Yönetimi</h1>
+
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Geri</a>
+
+<div class="card">
+    <h3>Yeni Ders Ekle</h3>
+    <form method="POST" action="{{ url_for('admin_ders_ekle') }}" class="form-inline">
+        <input type="text" name="ad" placeholder="Ders Adı" required>
+        <input type="text" name="kod" placeholder="Ders Kodu" required>
+        <select name="ogretmen_id">
+            <option value="">Öğretmen Seç</option>
+            {% for o in ogretmenler %}
+            <option value="{{ o.id }}">{{ o.ad_soyad }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Ekle</button>
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Kod</th>
+            <th>Ders Adı</th>
+            <th>Öğretmen</th>
+            <th>Öğrenci</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in dersler %}
+        <tr>
+            <td>{{ d.kod }}</td>
+            <td>{{ d.ad }}</td>
+            <td>{{ d.ogretmen_adi or '-' }}</td>
+            <td>{{ d.ogrenci_sayisi }}</td>
+            <td><a href="{{ url_for('admin_ders_detay', ders_id=d.id) }}" class="btn btn-primary btn-sm">Detay</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

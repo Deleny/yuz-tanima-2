@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Yoklama Sistemi{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    {% if session.user_id %}
+    {% set rol_map = {'ogrenci': 'Öğrenci', 'ogretmen': 'Öğretmen', 'admin': 'Admin'} %}
+    {% set rol_ad = rol_map.get(session.rol, session.rol) %}
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-mark">Yoklama</span>
+            <span class="brand-sub">Yüz tanımalı okul sistemi</span>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-link">Panel</a>
+            {% if session.rol == 'ogrenci' %}
+            <a href="{{ url_for('ogrenci_yoklama_gecmis') }}" class="nav-link">Geçmiş</a>
+            {% elif session.rol == 'ogretmen' %}
+            <a href="{{ url_for('ogretmen_oturumlar') }}" class="nav-link">Oturumlar</a>
+            {% elif session.rol == 'admin' %}
+            <a href="{{ url_for('admin_kullanicilar') }}" class="nav-link">Kullanıcılar</a>
+            <a href="{{ url_for('admin_dersler') }}" class="nav-link">Dersler</a>
+            {% endif %}
+            <a href="{{ url_for('profil') }}" class="nav-link">Profil</a>
+            <a href="{{ url_for('logout') }}" class="nav-link nav-link-ghost">Çıkış</a>
+        </div>
+        <div class="nav-user">
+            <div class="nav-name">{{ session.ad_soyad }}</div>
+            <div class="nav-role">{{ rol_ad }}</div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Yoklama Sistemi &copy; 2026</p>
+    </footer>
+</body>
+
+</html>

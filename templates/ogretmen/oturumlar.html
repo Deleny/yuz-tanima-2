@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Yoklama Oturumları{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Yoklama Oturumları</h1>
+
+<a href="{{ url_for('ogretmen_dashboard') }}" class="btn btn-secondary">Geri</a>
+
+{% if oturumlar %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ders</th>
+            <th>Kod</th>
+            <th>Başlangıç</th>
+            <th>Bitiş</th>
+            <th>Durum</th>
+            <th>Katılımcı</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for o in oturumlar %}
+        <tr>
+            <td>{{ o.ders_adi }}</td>
+            <td>{{ o.kod }}</td>
+            <td>{{ o.baslangic_tarihi }}</td>
+            <td>{{ o.bitis_tarihi or '-' }}</td>
+            <td>
+                {% if o.aktif %}
+                <span class="badge badge-success">Aktif</span>
+                {% else %}
+                <span class="badge badge-secondary">Bitti</span>
+                {% endif %}
+            </td>
+            <td>{{ o.katilimci_sayisi }}</td>
+            <td>
+                <a href="{{ url_for('ogretmen_oturum_detay', oturum_id=o.oturum_id) }}" class="btn btn-primary btn-sm">Detay</a>
+                <a href="{{ url_for('ogretmen_oturum_csv', oturum_id=o.oturum_id) }}" class="btn btn-secondary btn-sm">CSV</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="card">
+    <p class="text-center">Henüz oturum oluşturulmadı.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Kullanıcı Yönetimi{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Kullanıcı Yönetimi</h1>
+
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Geri</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ad Soyad</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Numara</th>
+            <th>Sınıf</th>
+            <th>Durum</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for k in kullanicilar %}
+        <tr>
+            <td>{{ k.id }}</td>
+            <td>{{ k.ad_soyad }}</td>
+            <td>{{ k.email }}</td>
+            <td>
+                {% if k.rol == 'admin' %}
+                <span class="badge badge-danger">Admin</span>
+                {% elif k.rol == 'ogretmen' %}
+                <span class="badge badge-info">Öğretmen</span>
+                {% else %}
+                <span class="badge badge-secondary">Öğrenci</span>
+                {% endif %}
+            </td>
+            <td>{{ k.numara or '-' }}</td>
+            <td>{{ k.sinif or '-' }}</td>
+            <td>
+                {% if k.onaylandi %}
+                <span class="badge badge-success">Onaylı</span>
+                {% else %}
+                <span class="badge badge-warning">Bekliyor</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not k.onaylandi %}
+                <form method="POST" action="{{ url_for('admin_kullanici_onayla', kullanici_id=k.id) }}"
+                    style="display:inline">
+                    <button type="submit" class="btn btn-success btn-sm">Onayla</button>
+                </form>
+                {% else %}
+                <span class="text-muted">-</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

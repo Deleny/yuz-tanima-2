@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Yoklamaya Katıl{% endblock %}
+
+{% block content %}
+<h1 class="page-title">{{ oturum.ders_adi }}</h1>
+
+<div class="card">
+    <p>Yoklamaya katılmak için kameraya bakın ve "Katıl" butonuna basın.</p>
+    <p class="text-muted">Yüzünüz doğrulandığında yoklamaya ekleneceksiniz.</p>
+
+    <div class="camera-container">
+        <img src="{{ url_for('video_feed') }}" alt="Kamera" class="camera-feed">
+    </div>
+
+    <form method="POST" action="{{ url_for('ogrenci_yoklama_katil', oturum_id=oturum.id) }}">
+        <button type="submit" class="btn btn-success btn-block">Yoklamaya Katıl</button>
+    </form>
+
+    <a href="{{ url_for('ogrenci_dashboard') }}" class="btn btn-secondary btn-block">Geri</a>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Paneli{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Admin Paneli</h1>
+
+<div class="grid">
+    <div class="card">
+        <h3>Kullanıcılar</h3>
+        <p class="stat">{{ kullanici_sayisi }}</p>
+        {% if bekleyen > 0 %}
+        <span class="badge badge-warning">{{ bekleyen }} bekliyor</span>
+        {% endif %}
+        <a href="{{ url_for('admin_kullanicilar') }}" class="btn btn-primary">Yönet</a>
+    </div>
+
+    <div class="card">
+        <h3>Dersler</h3>
+        <p class="stat">{{ ders_sayisi }}</p>
+        <a href="{{ url_for('admin_dersler') }}" class="btn btn-primary">Yönet</a>
+    </div>
+</div>
+{% endblock %}

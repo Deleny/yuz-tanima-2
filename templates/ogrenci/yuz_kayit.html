@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Yüz Kaydı{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Yüz Kaydı</h1>
+
+<div class="card">
+    <p>Kameraya bakın ve yüzünüz çerçeve içinde net görünürken "Kaydet" butonuna basın.</p>
+    <ul class="hint-list">
+        <li>Işık yüzünüze önden gelsin.</li>
+        <li>Tek kişi kadrajda olsun.</li>
+        <li>Gözlük veya maske varsa mümkünse çıkarın.</li>
+    </ul>
+
+    <div class="camera-container">
+        <img src="{{ url_for('video_feed') }}" alt="Kamera" class="camera-feed">
+    </div>
+
+    <form method="POST" action="{{ url_for('ogrenci_yuz_kaydet') }}">
+        <button type="submit" class="btn btn-primary btn-block">Yüzümü Kaydet</button>
+    </form>
+
+    <a href="{{ url_for('ogrenci_dashboard') }}" class="btn btn-secondary btn-block">Geri</a>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Profil</h1>
+
+{% if user.rol == 'ogrenci' %}
+<div class="card card-info">
+    <div class="card-row">
+        <div>
+            <h3>Yüz Kaydı</h3>
+            <p class="text-muted">Yoklamaya katılmak için yüz kaydınız güncel olmalı.</p>
+        </div>
+        <div>
+            {% if user.yuz_encoding %}
+            <span class="badge badge-success">Kayıtlı</span>
+            {% else %}
+            <span class="badge badge-warning">Kayıt yok</span>
+            {% endif %}
+        </div>
+    </div>
+    <a href="{{ url_for('ogrenci_yuz_kayit') }}" class="btn btn-secondary btn-sm">Yüz Kaydını Güncelle</a>
+</div>
+{% endif %}
+
+<div class="card" style="max-width: 520px;">
+    <form method="POST" action="{{ url_for('profil') }}">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" value="{{ user.email }}" disabled>
+        </div>
+
+        {% set rol_map = {'ogrenci': 'Öğrenci', 'ogretmen': 'Öğretmen', 'admin': 'Admin'} %}
+        <div class="form-group">
+            <label>Rol</label>
+            <input type="text" value="{{ rol_map.get(user.rol, user.rol) }}" disabled>
+        </div>
+
+        <div class="form-group">
+            <label for="ad_soyad">Ad Soyad</label>
+            <input type="text" id="ad_soyad" name="ad_soyad" value="{{ user.ad_soyad }}">
+        </div>
+
+        <div class="form-group">
+            <label for="numara">{{ 'Öğretmen No' if user.rol == 'ogretmen' else 'Öğrenci No' }}</label>
+            <input type="text" id="numara" name="numara" value="{{ user.numara or '' }}">
+        </div>
+
+        {% if user.rol == 'ogrenci' %}
+        <div class="form-group">
+            <label for="sinif">Sınıf</label>
+            <select name="sinif" id="sinif">
+                <option value="">Seçin</option>
+                <option value="1" {% if user.sinif==1 %}selected{% endif %}>1. Sınıf</option>
+                <option value="2" {% if user.sinif==2 %}selected{% endif %}>2. Sınıf</option>
+                <option value="3" {% if user.sinif==3 %}selected{% endif %}>3. Sınıf</option>
+                <option value="4" {% if user.sinif==4 %}selected{% endif %}>4. Sınıf</option>
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="yeni_sifre">Yeni Şifre (değiştirmek isterseniz)</label>
+            <input type="password" id="yeni_sifre" name="yeni_sifre" placeholder="Boş bırakın">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Güncelle</button>
+    </form>
+</div>
+{% endblock %}

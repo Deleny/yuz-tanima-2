@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Öğrenci Paneli{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Öğrenci Paneli</h1>
+
+{% if not yuz_var %}
+<div class="card card-warning">
+    <h3>Yüz Kaydı Gerekli</h3>
+    <p>Yoklamaya katılmak için önce yüz kaydı oluşturmanız gerekiyor.</p>
+    <a href="{{ url_for('ogrenci_yuz_kayit') }}" class="btn btn-primary">Yüz Kaydı Yap</a>
+</div>
+{% else %}
+<div class="card card-info">
+    <div class="card-row">
+        <div>
+            <h3>Yüz Kaydı Durumu</h3>
+            <p class="text-muted">Kaydınız hazır. İsterseniz güncelleyebilirsiniz.</p>
+        </div>
+        <span class="badge badge-success">Kayıtlı</span>
+    </div>
+    <a href="{{ url_for('ogrenci_yuz_kayit') }}" class="btn btn-secondary btn-sm">Yüz Kaydını Güncelle</a>
+</div>
+{% endif %}
+
+<div class="section-header">
+    <h2>Aktif Yoklamalar</h2>
+    <a href="{{ url_for('ogrenci_yoklama_gecmis') }}" class="btn btn-secondary btn-sm">Geçmişi Gör</a>
+</div>
+
+{% if yoklamalar %}
+<div class="grid">
+    {% for y in yoklamalar %}
+    <div class="card {% if y.katildi %}card-success{% else %}card-warning{% endif %}">
+        <h3>{{ y.ders_adi }}</h3>
+        <p class="text-muted">{{ y.kod }}</p>
+        <p>Öğretmen: {{ y.ogretmen_adi or '-' }}</p>
+
+        {% if y.katildi %}
+        <span class="badge badge-success">Katıldınız</span>
+        {% else %}
+        {% if yuz_var %}
+        <a href="{{ url_for('ogrenci_yoklama', oturum_id=y.oturum_id) }}" class="btn btn-success">Katıl</a>
+        {% else %}
+        <span class="badge badge-warning">Önce yüz kaydı yapın</span>
+        {% endif %}
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p class="text-center">Şu an aktif yoklama yok.</p>
+    <p class="text-muted text-center">Öğretmeniniz yoklama başlattığında burada görünecek.</p>
+</div>
+{% endif %}
+{% endblock %}

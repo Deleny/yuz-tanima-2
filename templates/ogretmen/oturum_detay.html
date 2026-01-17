@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Oturum Detayı{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('ogretmen_oturumlar') }}" class="btn btn-secondary">Oturumlara Dön</a>
+
+<h1 class="page-title">{{ oturum.ders_adi }}</h1>
+<p class="text-muted">{{ oturum.ders_kod }}</p>
+
+<div class="card card-info">
+    <div class="card-row">
+        <div>
+            <h3>Oturum Özeti</h3>
+            <p>Başlangıç: {{ oturum.baslangic_tarihi }}</p>
+            <p>Bitiş: {{ oturum.bitis_tarihi or '-' }}</p>
+        </div>
+        <div>
+            {% if oturum.aktif %}
+            <span class="badge badge-success">Aktif</span>
+            {% else %}
+            <span class="badge badge-secondary">Tamamlandı</span>
+            {% endif %}
+            <div class="stat">{{ katilan_sayisi }}/{{ toplam_sayi }}</div>
+            <div class="text-muted">katılım</div>
+        </div>
+    </div>
+    <div class="card-actions">
+        <a href="{{ url_for('ogretmen_oturum_csv', oturum_id=oturum.id) }}" class="btn btn-secondary btn-sm">CSV İndir</a>
+        {% if oturum.aktif %}
+        <form method="POST" action="{{ url_for('yoklama_bitir', oturum_id=oturum.id) }}">
+            <button type="submit" class="btn btn-danger btn-sm">Yoklamayı Bitir</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<h2>Öğrenci Listesi</h2>
+
+{% if ogrenciler %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ad Soyad</th>
+            <th>Numara</th>
+            <th>Sınıf</th>
+            <th>Durum</th>
+            <th>Katılım Zamanı</th>
+            <th>Yüz Doğrulama</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for o in ogrenciler %}
+        <tr>
+            <td>{{ o.ad_soyad }}</td>
+            <td>{{ o.numara or '-' }}</td>
+            <td>{{ o.sinif or '-' }}</td>
+            <td>
+                {% if o.katilim_tarihi %}
+                <span class="badge badge-success">Katıldı</span>
+                {% else %}
+                <span class="badge badge-danger">Katılmadı</span>
+                {% endif %}
+            </td>
+            <td>{{ o.katilim_tarihi or '-' }}</td>
+            <td>
+                {% if o.katilim_tarihi %}
+                {% if o.yuz_dogrulandi %}
+                <span class="badge badge-success">Doğrulandı</span>
+                {% else %}
+                <span class="badge badge-warning">Doğrulanmadı</span>
+                {% endif %}
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="card">
+    <p class="text-center">Bu derse kayıtlı öğrenci bulunamadı.</p>
+</div>
+{% endif %}
+{% endblock %}

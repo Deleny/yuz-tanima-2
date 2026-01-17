@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol - Yoklama Sistemi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+    <div class="login-shell">
+        <div class="login-card">
+            <div class="login-brand">
+                <span class="brand-tag">Yoklama Sistemi</span>
+                <h1>Kayıt Ol</h1>
+                <p>Öğrenci ve öğretmenler için hızlı kayıt</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="form-group">
+                    <label for="rol">Kayıt Tipi</label>
+                    <select name="rol" id="rol" onchange="toggleFields()">
+                        <option value="ogrenci">Öğrenci</option>
+                        <option value="ogretmen">Öğretmen</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ad_soyad">Ad Soyad</label>
+                    <input type="text" id="ad_soyad" name="ad_soyad" required placeholder="Adınız Soyadınız">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="ornek@okul.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="numara" id="numara_label">Öğrenci No</label>
+                    <input type="text" id="numara" name="numara" placeholder="123456">
+                </div>
+
+                <div class="form-group" id="sinif_group">
+                    <label for="sinif">Sınıf</label>
+                    <select name="sinif" id="sinif">
+                        <option value="">Seçin</option>
+                        <option value="1">1. Sınıf</option>
+                        <option value="2">2. Sınıf</option>
+                        <option value="3">3. Sınıf</option>
+                        <option value="4">4. Sınıf</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sifre">Şifre</label>
+                    <input type="password" id="sifre" name="sifre" required placeholder="En az 6 karakter">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Kayıt Ol</button>
+            </form>
+
+            <div class="login-hint">
+                <a href="{{ url_for('login') }}">Zaten hesabınız var mı? Giriş yapın</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFields() {
+            var rol = document.getElementById('rol').value;
+            var sinifGroup = document.getElementById('sinif_group');
+            var numaraLabel = document.getElementById('numara_label');
+
+            if (rol === 'ogretmen') {
+                sinifGroup.style.display = 'none';
+                numaraLabel.textContent = 'Öğretmen No';
+            } else {
+                sinifGroup.style.display = 'block';
+                numaraLabel.textContent = 'Öğrenci No';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Öğretmen Paneli{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Öğretmen Paneli</h1>
+
+{% if aktif_oturumlar %}
+<h2>Aktif Yoklamalar</h2>
+<div class="grid">
+    {% for oturum in aktif_oturumlar %}
+    <div class="card card-success">
+        <h3>{{ oturum.ders_adi }}</h3>
+        <p class="text-muted">{{ oturum.kod }}</p>
+        <p>Başlangıç: {{ oturum.baslangic_tarihi }}</p>
+        <p>Katılımcı: {{ oturum.katilimci_sayisi }} öğrenci</p>
+        <div class="card-actions">
+            <a href="{{ url_for('ogretmen_oturum_detay', oturum_id=oturum.oturum_id) }}" class="btn btn-secondary btn-sm">Detay</a>
+            <form method="POST" action="{{ url_for('yoklama_bitir', oturum_id=oturum.oturum_id) }}">
+                <button type="submit" class="btn btn-danger btn-sm">Bitir</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p class="text-center">Aktif yoklama bulunmuyor.</p>
+</div>
+{% endif %}
+
+<h2>Derslerim</h2>
+
+{% if dersler %}
+<div class="grid">
+    {% for ders in dersler %}
+    <div class="card">
+        <h3>{{ ders.ad }}</h3>
+        <p class="text-muted">{{ ders.kod }}</p>
+        <p>{{ ders.ogrenci_sayisi }} öğrenci</p>
+        <form method="POST" action="{{ url_for('yoklama_baslat', ders_id=ders.id) }}">
+            <button type="submit" class="btn btn-primary">Yoklama Başlat</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">Henüz ders atanmamış.</p>
+{% endif %}
+{% endblock %}
