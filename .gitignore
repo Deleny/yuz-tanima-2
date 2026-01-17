@@ -1,6 +1,6 @@
 # Ignore images inside yuz_verileri
-/yuz_verileri/*.jpg
-/yuz_verileri/*.jpeg
-/yuz_verileri/*.png
-/yuz_verileri/*.bmp
-/yuz_verileri/*.gif
+/yuz_verileri/**/*.jpg
+/yuz_verileri/**/*.jpeg
+/yuz_verileri/**/*.png
+/yuz_verileri/**/*.bmp
+/yuz_verileri/**/*.gif
